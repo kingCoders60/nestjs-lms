@@ -1,10 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { UserService } from 'src/user/user.service';
 import { RegisterDto } from './dto/registerUser.dto';
+
 import bcrypt from 'bcrypt';
+import { JwtService } from '@nestjs/jwt';
+import { access } from 'fs';
 @Injectable()
 export class AuthService {
-    constructor(private readonly userService: UserService){}
+    constructor(private readonly userService: UserService,
+        private readonly jwtService: JwtService,
+    ){}
     async registerUser(registerUserDto:RegisterDto){
         console.log('registerDto',registerUserDto);
         const saltRounds =10;
@@ -17,6 +22,11 @@ export class AuthService {
 
         const user =  await this.userService.createUser({...registerUserDto,password:hash});
         // console.log('user',user);
-        return user;
+
+        const payload ={sub:user._id} 
+        const token = this.jwtService.signAsync(payload);
+
+        console.log(token);
+        return {access_token: token};
     }
 }
