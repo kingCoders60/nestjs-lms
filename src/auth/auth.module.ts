@@ -4,7 +4,7 @@ import { AuthService } from './auth.service';
 import { UserModule } from 'src/user/user.module';
 import { jwtConstants } from './constants';
 import { JwtModule } from '@nestjs/jwt';
-
+import { PassportModule } from '@nestjs/passport';
 @Module({
   controllers: [AuthController],
   imports: [
@@ -14,6 +14,7 @@ import { JwtModule } from '@nestjs/jwt';
       secret: process.env.JWT_SECRET ||'your_default_secret_key',
       signOptions: { expiresIn: '60s' },
     }),
+    PassportModule
   ],
   providers: [AuthService],
 })
